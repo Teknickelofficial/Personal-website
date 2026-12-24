@@ -3,7 +3,7 @@
   'use strict';
 
   var REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-  var MOBILE_MAX = 860;
+  var MOBILE_MAX = 0; // Keep the interactive card deck enabled at every viewport width.
   var STAGE_HEIGHT = 540;
 
   function prefersReducedMotion() {

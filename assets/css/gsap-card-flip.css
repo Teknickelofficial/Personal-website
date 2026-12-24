@@ -151,16 +151,6 @@
 }
 .gfc-mobile-thumb:focus-visible{outline:2px solid var(--green,#44624a);outline-offset:2px;}
 
-@media (max-width: 859px){
-  .gfc{max-width:560px;margin-left:auto;margin-right:auto;}
-  .gfc-desktop{display:none;}
-  .gfc-mobile{display:block;}
-}
-@container interestsflip (max-width: 860px){
-  .gfc{max-width:560px;margin-left:auto;margin-right:auto;}
-  .gfc-desktop{display:none !important;}
-  .gfc-mobile{display:block !important;}
-}
 @media (prefers-reduced-motion: reduce){
   .gfc-card,.gfc-info,.gfc-photo-ui,.gfc-photo-btn,.gfc-photo-dot{transition:none !important;}
 }
