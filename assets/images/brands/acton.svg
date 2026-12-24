@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img" aria-label="Acton">
+  <rect width="620" height="300" fill="#ffffff"/>
+  <g fill="#111214">
+    <path d="M282 34h20v12h16v-12h24v12h16v-12h20v34l-10 10v34h-16v26h-44v-26h-16V78l-10-10z"/>
+    <text x="310" y="240" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="76" letter-spacing="22">ACTON</text>
+  </g>
+</svg>

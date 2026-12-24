@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img" aria-label="Zezame">
+  <rect width="620" height="300" fill="#ffffff"/>
+  <g fill="none" stroke="#111214" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M252 36c34-20 82-20 116-2L252 148c34 18 82 18 116-2"/>
+  </g>
+  <text x="310" y="262" text-anchor="middle" fill="#111214" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="72" letter-spacing="5">ZEZAME</text>
+</svg>

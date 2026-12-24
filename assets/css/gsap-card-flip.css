@@ -1,0 +1,166 @@
+﻿/* GSAP Flip card (vanilla port) styles */
+.interests-flip{width:100%;container-type:inline-size;container-name:interestsflip;}
+
+.gfc{
+  position:relative;width:100%;
+  border-radius:16px;overflow:hidden;
+  border:1px solid var(--line,rgba(68,98,74,.14));
+  box-shadow:var(--shadow-soft);
+  font-family:var(--font,inherit);
+  color:var(--ink,#26332a);
+  background:#f8f3ea;
+}
+.gfc-desktop{display:block;position:relative;}
+.gfc-mobile{display:none;padding:16px 16px 24px;box-sizing:border-box;}
+
+/* ---------- counter (interest denoter) ---------- */
+.gfc-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:42px;padding:12px 18px 4px;box-sizing:border-box;
+}
+.gfc-mobile-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px;margin-bottom:12px;}
+.gfc-counter{
+  display:inline-flex;align-items:baseline;
+  padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line,rgba(68,98,74,.14));
+  background:var(--paper,#fffdf8);
+  color:var(--ink,#26332a);
+  font-size:12px;font-weight:700;line-height:1.4;
+  letter-spacing:.03em;font-variant-numeric:tabular-nums;white-space:nowrap;
+  pointer-events:none;
+}
+.gfc-counter-current,.gfc-counter-total{color:var(--ink,#26332a);line-height:inherit;}
+.gfc-counter-current{font-weight:700;}
+.gfc-counter-total{font-weight:600;}
+
+/* ---------- desktop grid: rail | text | hero ---------- */
+.gfc-stage{
+  position:relative;display:grid;align-items:center;
+  grid-template-columns:var(--gfc-t-w,90px) minmax(0,1fr) var(--gfc-h-w,420px);
+  padding:0 var(--gfc-rail-x,32px);
+  height:var(--gfc-stage-h,540px);
+  box-sizing:border-box;
+  cursor:default;
+}
+.gfc-info{
+  grid-column:2;grid-row:1;
+  align-self:center;
+  min-width:0;max-height:calc(var(--gfc-stage-h,540px) - 24px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  box-sizing:border-box;padding:8px 26px;
+  z-index:30;pointer-events:none;opacity:0;
+  transition:opacity .45s ease .12s;
+  scrollbar-width:thin;scrollbar-color:rgba(68,98,74,.3) transparent;
+}
+.gfc.is-open .gfc-info{opacity:1;pointer-events:auto;}
+
+/* ---------- text ---------- */
+.gfc-kicker{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#66735f);}
+.gfc-title{margin:0;font-size:clamp(25px,2.5vw,36px);line-height:1.04;font-weight:600;letter-spacing:-.03em;color:inherit;overflow-wrap:break-word;}
+.gfc-desc{margin:10px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted,#66735f);max-width:38ch;overflow-wrap:break-word;}
+.gfc-caption-wrap{margin-top:16px;}
+.gfc-caption-label{margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted,#66735f);}
+.gfc-caption-title{margin:0 0 6px;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:inherit;overflow-wrap:break-word;}
+.gfc-caption{margin:0;font-size:13px;line-height:1.65;color:inherit;max-width:40ch;overflow-wrap:break-word;}
+.gfc-info .gfc-desc,.gfc-info .gfc-caption{max-width:none;}
+.gfc-info .gfc-title{font-size:clamp(25px,2.5vw,36px);}
+
+/* ---------- cards / photo slides ---------- */
+.gfc-card{
+  position:absolute;display:block;margin:0;padding:0;border:0;
+  background:#d8d8d4;overflow:hidden;
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.45);
+  color:inherit;font:inherit;text-align:left;
+  transform-origin:center center;
+  -webkit-tap-highlight-color:transparent;
+}
+.gfc-card.is-clickable{cursor:pointer;}
+.gfc-card.is-hero{cursor:default;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.gfc-card:focus-visible{outline:2px solid var(--green,#44624a);outline-offset:3px;}
+.gfc-photo-slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#d8d8d4;}
+.gfc-slide{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;opacity:0;pointer-events:none;
+  user-select:none;-webkit-user-drag:none;
+}
+.gfc-slide.is-active{opacity:1;}
+
+/* ---------- photo carousel controls ---------- */
+.gfc-photo-ui{
+  display:none;position:absolute;left:0;right:0;bottom:0;z-index:6;
+  align-items:center;justify-content:space-between;gap:8px;
+  padding:34px 12px 12px;
+  color:#fffdf8;
+  background:linear-gradient(180deg,rgba(20,30,24,0) 0%,rgba(20,30,24,.62) 100%);
+  box-sizing:border-box;
+}
+.gfc-card.is-hero .gfc-photo-ui{display:flex;}
+.gfc-mobile-hero .gfc-photo-ui{display:flex;padding:36px 12px 12px;}
+.gfc-photo-btn{
+  flex:0 0 34px;width:34px;height:34px;padding:0;
+  display:inline-grid;place-items:center;
+  border-radius:50%;border:1px solid rgba(255,253,248,.55);
+  background:rgba(38,51,42,.52);color:#fffdf8;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:background .2s ease,transform .2s ease;
+}
+.gfc-photo-btn:hover{background:rgba(38,51,42,.8);}
+.gfc-photo-btn:active{transform:scale(.94);}
+.gfc-photo-btn:focus-visible{outline:2px solid #fffdf8;outline-offset:2px;}
+.gfc-photo-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;}
+.gfc-photo-meta{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;flex:1 1 auto;}
+.gfc-photo-count{font-size:11px;font-weight:700;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px rgba(0,0,0,.45);white-space:nowrap;}
+.gfc-photo-dots{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;max-width:100%;}
+.gfc-photo-dot{
+  width:8px;height:8px;padding:0;border:0;border-radius:50%;
+  background:rgba(255,253,248,.55);cursor:pointer;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+  transition:transform .2s ease,background .2s ease;
+}
+.gfc-photo-dot.is-active{background:#fffdf8;transform:scale(1.35);}
+.gfc-photo-dot:focus-visible{outline:2px solid #fffdf8;outline-offset:2px;}
+
+.gfc-hint{margin:0;padding:6px 16px 10px;text-align:center;font-size:11px;line-height:1.45;color:var(--muted,#66735f);pointer-events:none;}
+.gfc-line{display:block;}
+
+/* ---------- mobile stacked layout ---------- */
+.gfc-mobile-hero{
+  position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;
+  background:#d8d8d4;box-shadow:0 18px 40px -24px rgba(0,0,0,.42);
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;
+}
+.gfc-mobile-hero .gfc-photo-dot{width:10px;height:10px;}
+.gfc-mobile-info{position:relative;z-index:2;padding:16px 2px 0;min-width:0;}
+.gfc-mobile-info .gfc-title{font-size:clamp(28px,8vw,34px);line-height:1.05;}
+.gfc-mobile-info .gfc-desc{margin-top:10px;max-width:none;font-size:14px;line-height:1.65;}
+.gfc-mobile-info .gfc-caption-wrap{margin-top:16px;}
+.gfc-mobile-info .gfc-caption-title{font-size:18px;line-height:1.25;}
+.gfc-mobile-info .gfc-caption{max-width:none;font-size:14px;line-height:1.7;}
+.gfc-mobile-rail{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;}
+.gfc-mobile-thumb{
+  position:relative;padding:0;border:0;background:#d8d8d4;overflow:hidden;
+  aspect-ratio:4/5;cursor:pointer;display:block;width:100%;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.35);
+}
+.gfc-mobile-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+.gfc-mobile-thumb-label{
+  position:absolute;left:0;right:0;bottom:0;padding:22px 6px 6px;
+  font-size:9px;font-weight:700;line-height:1.25;color:#fffdf8;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(38,51,42,.72));
+}
+.gfc-mobile-thumb:focus-visible{outline:2px solid var(--green,#44624a);outline-offset:2px;}
+
+@media (max-width: 859px){
+  .gfc{max-width:560px;margin-left:auto;margin-right:auto;}
+  .gfc-desktop{display:none;}
+  .gfc-mobile{display:block;}
+}
+@container interestsflip (max-width: 860px){
+  .gfc{max-width:560px;margin-left:auto;margin-right:auto;}
+  .gfc-desktop{display:none !important;}
+  .gfc-mobile{display:block !important;}
+}
+@media (prefers-reduced-motion: reduce){
+  .gfc-card,.gfc-info,.gfc-photo-ui,.gfc-photo-btn,.gfc-photo-dot{transition:none !important;}
+}
